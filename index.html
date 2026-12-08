@@ -365,6 +365,8 @@ function mkDate(y, m, d, t) {
 function occ(rule, y, m) {
   var em = +rule.em || 0;
   var s = mkDate(y, m, rule.sd, rule.st);
+  var f0 = new Date(y, m, 1), okey = f0.getFullYear() + '-' + pad(f0.getMonth() + 1);
+  if (rule.ov && rule.ov[okey] && rule.ov[okey].start) { var os = new Date(rule.ov[okey].start); if (!isNaN(os)) s = os; }
   var e = mkDate(y, m + em, rule.ed, rule.et); e.setSeconds(59);
   if (e <= s) { e = mkDate(y, m + em + 1, rule.ed, rule.et); e.setSeconds(59); }
   return { rule: rule, start: s, end: e };
